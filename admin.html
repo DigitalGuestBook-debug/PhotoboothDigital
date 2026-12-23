@@ -4,62 +4,49 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin Photobooth</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:wght@600&family=Jost:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@500;700&display=swap">
 <style>
-:root{--emas:#c9a961;--emas-t:#a8863f}
 *{box-sizing:border-box}
-body{margin:0;font-family:'Jost',Arial,sans-serif;background:#faf6ee;color:#2a2520}
+body{margin:0;font-family:'Nunito',sans-serif;background:#fff3e6;color:#5a3326}
 [hidden]{display:none!important}
-.head{background:#15110d;color:#e6c87f;text-align:center;padding:18px;font:600 24px 'Cormorant Garamond',serif;letter-spacing:.05em;border-bottom:3px double var(--emas)}
+h1{margin:0;padding:22px;text-align:center;background:#ffd9c4;color:#d9533b;font:700 28px 'Fredoka',sans-serif;border-radius:0 0 30px 30px}
 .wrap{max-width:1000px;margin:0 auto;padding:16px}
-input{padding:13px 14px;font:17px 'Jost',sans-serif;border:1px solid var(--emas);border-radius:10px}
-button{padding:12px 18px;font:600 12px 'Cinzel',serif;letter-spacing:.15em;text-transform:uppercase;border:0;border-radius:10px;background:linear-gradient(180deg,#f0d998,#d4b061 48%,#a98337);color:#1b1610;cursor:pointer}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:14px}
-.k{background:#fff;border:1px solid #e8dec8;border-radius:14px;padding:12px;box-shadow:0 2px 8px rgba(60,45,20,.06)}
-.k img{width:100%;border-radius:8px;display:block}
-.k h3{margin:10px 0 2px;font:600 22px 'Cormorant Garamond',serif}
-.k small{color:#8a7f6a}
-.k p{white-space:pre-wrap;background:#faf6ee;border-radius:8px;padding:10px;margin:8px 0;font-size:15px}
-.k a{color:var(--emas-t);font-size:13px;margin-right:12px}
-.k button{padding:9px 12px;font-size:11px;margin-top:8px}
-#info{margin:10px 0;color:#8a7f6a}
+input{padding:12px 16px;font-size:17px;border:2px solid #ffd9c4;border-radius:99px}
+button,.u{display:inline-block;padding:11px 20px;font:500 15px 'Fredoka',sans-serif;border:0;border-radius:99px;background:#d9533b;color:#fff;text-decoration:none;cursor:pointer;margin:6px 4px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:14px}
+.k{background:#fff;border-radius:22px;padding:12px}
+.k img{width:100%;aspect-ratio:9/16;object-fit:contain;border-radius:14px;background:#ffe9dc}
+.k h3{margin:8px 0 0;font:700 22px 'Fredoka',sans-serif}
+.k p{white-space:pre-wrap;background:#fff3e6;border-radius:12px;padding:10px}
 </style>
 </head>
 <body>
-<div class="head">Photobooth Momen Bahagia: Admin</div>
+<h1>Admin Photobooth</h1>
 <div class="wrap">
-  <div id="login">
-    <input id="pin" type="password" placeholder="PIN admin" autocomplete="off">
-    <button id="masuk" type="button">Buka</button>
-    <div id="err" style="color:#a14a3b;margin-top:8px"></div>
-  </div>
-  <div id="isi" hidden>
-    <button id="muat" type="button">Muat Ulang</button>
-    <div id="info"></div>
-    <div id="grid" class="grid"></div>
-  </div>
+  <div id="login"><input id="pin" type="password" placeholder="PIN admin"> <button id="masuk">Buka</button></div>
+  <div id="isi" hidden><button id="muat">Muat ulang</button></div>
+  <div id="info" style="margin-top:10px"></div>
+  <div id="grid" class="grid"></div>
 </div>
 <script>
 var API_URL = 'https://script.google.com/macros/s/AKfycbxMpreLHcjvDLVstbGrIysnxPl0wJlbkP6XPdu6HVkXZK8paKnjXhVO9zUO6fg9vYwARA/exec';   // sama dengan di index.html
-var $ = function(i){ return document.getElementById(i); };
-var pin = '';
+var $ = function(i){ return document.getElementById(i); }, pin = '';
 function get(q){ return fetch(API_URL + '?' + q).then(function(r){ return r.json(); }); }
 function esc(s){ var d = document.createElement('div'); d.textContent = s == null ? '' : s; return d.innerHTML; }
 function muat(){
   $('info').textContent = 'Memuat...';
   get('aksi=list&pin=' + encodeURIComponent(pin)).then(function(j){
-    if (!j.ok) { $('login').hidden = false; $('isi').hidden = true; $('err').textContent = j.error || 'Gagal'; return; }
+    if (!j.ok) { $('info').textContent = j.error || 'Gagal'; return; }
     $('login').hidden = true; $('isi').hidden = false;
     $('info').textContent = j.data.length + ' momen terkirim';
-    $('grid').innerHTML = j.data.map(function(d, i){
-      return '<div class="k"><a href="https://drive.google.com/file/d/' + d.foto + '/view" target="_blank">' +
-        '<img loading="lazy" src="https://drive.google.com/thumbnail?id=' + d.foto + '&sz=w800" alt=""></a>' +
-        '<h3>' + esc(d.nama) + '</h3><small>' + esc(d.waktu) + ' • ' + esc(d.layout) + 'x</small>' +
-        (d.teks ? '<p>' + esc(d.teks) + '</p>' : '') +
-        '<a href="https://drive.google.com/uc?export=download&id=' + d.foto + '">Unduh foto</a>' +
-        (d.suara ? '<div><button type="button" data-s="' + d.suara + '">▶ Dengarkan pesan suara</button></div>' : '') + '</div>';
+    $('grid').innerHTML = j.data.map(function(d){
+      var id = encodeURIComponent(d.foto);
+      return '<div class="k"><a href="https://drive.google.com/file/d/' + id + '/view" target="_blank"><img loading="lazy" src="https://drive.google.com/thumbnail?id=' + id + '&sz=w1080" alt=""></a>' +
+        '<h3>' + esc(d.nama) + '</h3><small>' + esc(d.waktu) + '</small>' + (d.teks ? '<p>' + esc(d.teks) + '</p>' : '') +
+        '<div><a class="u" href="https://drive.google.com/uc?export=download&id=' + id + '">Unduh foto HD</a>' +
+        (d.suara ? '<button data-s="' + esc(d.suara) + '">Dengarkan suara</button>' : '') + '</div></div>';
     }).join('');
-  }).catch(function(){ $('info').textContent = 'Gagal terhubung. Coba Muat Ulang.'; });
+  }).catch(function(e){ $('info').textContent = 'Gagal terhubung: ' + e.message; });
 }
 $('masuk').onclick = function(){ pin = $('pin').value; muat(); };
 $('muat').onclick = muat;
@@ -68,10 +55,9 @@ $('grid').onclick = function(e){
   b.disabled = true; b.textContent = 'Memuat suara...';
   get('aksi=suara&pin=' + encodeURIComponent(pin) + '&id=' + b.getAttribute('data-s')).then(function(j){
     if (!j.ok) throw 0;
-    var bin = atob(j.b64), u = new Uint8Array(bin.length);
-    for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    var u = Uint8Array.from(atob(j.b64), function(c){ return c.charCodeAt(0); });
     var a = document.createElement('audio'); a.controls = true; a.autoplay = true; a.style.width = '100%';
-    a.src = URL.createObjectURL(new Blob([u], {type: j.mime || 'audio/webm'}));
+    a.src = URL.createObjectURL(new Blob([u], {type:j.mime || 'audio/webm'}));
     b.parentNode.replaceChild(a, b);
   }).catch(function(){ b.disabled = false; b.textContent = 'Gagal, coba lagi'; });
 };
