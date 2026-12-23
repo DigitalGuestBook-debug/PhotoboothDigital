@@ -3,389 +3,335 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Photobooth Momen Bahagia</title>
-<meta name="theme-color" content="#15110d">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,600&family=Jost:wght@400;500&display=swap">
+<title>Photobooth Jasmine &amp; Haikal</title>
+<meta name="theme-color" content="#ffd9c4">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;700&display=swap">
 <style>
-:root{--emas:#c9a961;--emas-t:#a8863f;--gading:#faf6ee;--tinta:#2a2520;--garis:#e8dec8;--serif:'Cormorant Garamond',Georgia,serif;--caps:'Cinzel',Georgia,serif}
+:root{--bg:#fff3e6;--peach:#ffd9c4;--koral:#d9533b;--coklat:#5a3326;--madu:#ffc65c;--judul:'Fredoka',sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:'Jost',Arial,sans-serif;background:var(--gading);color:var(--tinta)}
+body{margin:0;font-family:'Nunito',sans-serif;font-weight:500;background:var(--bg);color:var(--coklat)}
 [hidden]{display:none!important}
-.head{background:radial-gradient(ellipse at 50% 0%,#3a2e1e,#15110d 70%);color:#f3e6c4;text-align:center;padding:24px 16px 18px;border-bottom:3px double var(--emas)}
-.eyebrow{font:500 11px var(--caps);letter-spacing:.4em;text-transform:uppercase;color:var(--emas)}
-.head h1{margin:8px 0 2px;font:600 clamp(30px,8vw,42px) var(--serif);letter-spacing:.04em;background:linear-gradient(180deg,#fdf1cb,#e6c87f 46%,#b48a3e);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-.sub{font:400 12px var(--caps);letter-spacing:.28em;text-transform:uppercase;color:#d6c394}
-.wrap{max-width:560px;margin:0 auto;padding:6px 16px 130px}
-h2{font:600 13px var(--caps);letter-spacing:.2em;text-transform:uppercase;color:var(--emas-t);margin:22px 0 10px}
-input[type=text],textarea{width:100%;padding:15px 16px;font:400 17px 'Jost',sans-serif;border:1px solid var(--emas);border-radius:12px;background:#fff;color:var(--tinta);outline:none}
-input:focus,textarea:focus{box-shadow:0 0 0 3px rgba(201,169,97,.3)}
-.err{min-height:18px;color:#a14a3b;font-size:14px;text-align:center;margin:6px 0}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.head{background:var(--peach);text-align:center;padding:26px 16px 22px;border-radius:0 0 36px 36px}
+h1{margin:0 0 4px;font:700 clamp(30px,9vw,44px)/1.1 var(--judul);color:var(--koral);overflow-wrap:anywhere}
+.wrap{max-width:560px;margin:0 auto;padding:4px 16px 130px}
+h2{font:600 21px var(--judul);margin:24px 0 10px}
+input,textarea{width:100%;padding:15px 18px;font:500 17px 'Nunito',sans-serif;border:2px solid var(--peach);border-radius:20px;background:#fff;color:var(--coklat)}
+:focus-visible{outline:3px solid var(--madu);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.opt{border:2px solid var(--garis);border-radius:12px;background:#fff;padding:6px;text-align:center;font:500 10px var(--caps);letter-spacing:.06em;color:var(--tinta)}
-.opt canvas{width:100%;display:block;border-radius:6px;margin-bottom:5px}
-.opt.on{border-color:var(--emas);box-shadow:0 0 0 2px rgba(201,169,97,.3)}
-.opt b{display:block;font:600 22px var(--serif);margin-bottom:2px}
-.opt small{display:block;font:400 11px 'Jost',sans-serif;letter-spacing:0;color:#8a7f6a}
-.btn{width:100%;padding:17px;font:600 13px var(--caps);letter-spacing:.2em;text-transform:uppercase;color:#1b1610;background:linear-gradient(180deg,#f0d998,#d4b061 48%,#a98337);border:0;border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 22px rgba(168,134,63,.32)}
-.btn:active{transform:translateY(1px)}
+.opt{border:3px solid transparent;border-radius:18px;background:#fff;padding:6px;font:600 14px var(--judul);color:var(--coklat)}
+.opt canvas{width:100%;display:block;border-radius:10px;margin-bottom:5px}
+.opt.on{border-color:var(--koral);background:#ffe9dc}
+.btn{display:block;width:100%;padding:16px;font:600 18px var(--judul);text-align:center;text-decoration:none;color:#fff;background:var(--koral);border:0;border-radius:999px;box-shadow:0 5px 0 #a93a27;cursor:pointer}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #a93a27}
 .btn:disabled{opacity:.55}
-.btn.sek{background:#fff;color:var(--emas-t);border:1px solid var(--emas);box-shadow:none}
-.btn.merah{background:linear-gradient(180deg,#e9786a,#c0392b);color:#fff}
-.foot{position:fixed;left:0;right:0;bottom:0;padding:26px 14px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,var(--gading) 65%,rgba(250,246,238,0))}
-.foot>*{max-width:560px;margin-left:auto;margin-right:auto}
-#s2{background:#0b0907;color:#f3e6c4;min-height:100vh;min-height:100dvh;text-align:center;padding:10px 14px 24px}
-.cam{position:relative;aspect-ratio:3/4;width:min(94vw,calc((100vh - 200px) * .75));margin:8px auto 12px;border-radius:14px;overflow:hidden;background:#000;border:1px solid rgba(201,169,97,.6)}
-.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
-.cam canvas{position:absolute;inset:0;width:100%;height:100%}
-#hit{position:absolute;inset:0;display:grid;place-items:center;font:600 120px var(--serif);color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+.btn.sek{background:#fff;color:var(--koral);border:2px solid var(--koral);box-shadow:none;margin-top:10px}
+.foot{position:fixed;left:0;right:0;bottom:0;padding:20px 16px calc(16px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,var(--bg) 70%,transparent)}
+.foot>*{max-width:528px;margin:0 auto}
+.err{min-height:18px;color:#b3261e;text-align:center;margin:8px 0}
+#s2{background:#3b221b;color:#fff3e6;min-height:100vh;min-height:100dvh;text-align:center;padding:14px}
+#infoShot{font:600 20px var(--judul)}
+.cam{position:relative;aspect-ratio:3/4;width:min(94vw,calc((100vh - 200px)*.75));margin:10px auto 14px;border-radius:22px;overflow:hidden;background:#000}
+.cam video,.cam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam video{transform:scaleX(-1)}
+#hit{position:absolute;inset:0;display:grid;place-items:center;font:700 130px var(--judul);color:#fff;text-shadow:0 4px 24px #0009}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
-#flash.on{animation:fl .35s ease}
-@keyframes fl{0%{opacity:.9}100%{opacity:0}}
+#flash.on{animation:fl .35s}
+@keyframes fl{from{opacity:.9}to{opacity:0}}
 .btns2{display:flex;gap:10px;max-width:420px;margin:0 auto}
-#hasil{width:100%;border-radius:10px;box-shadow:0 8px 30px rgba(60,45,20,.25);display:block}
-.thumbs{display:flex;gap:8px;margin-top:12px;overflow-x:auto}
-.th{flex:1;min-width:70px;text-align:center}
-.th img{width:100%;border-radius:6px;display:block}
-.th button{margin-top:4px;width:100%;padding:7px 2px;font:500 11px 'Jost',sans-serif;border:1px solid var(--emas);border-radius:8px;background:#fff;color:var(--emas-t)}
-.pil2{display:grid;gap:10px}
-.panel{margin-top:12px;padding:14px;border:1px solid var(--garis);border-radius:14px;background:#fff}
-#kata{font-size:13px;color:#8a7f6a;text-align:right;margin-top:6px}
-#kata.lebih{color:#a14a3b}
-#wkt{font:600 34px var(--serif);text-align:center;margin:4px 0 10px}
-audio{width:100%;margin:10px 0}
-.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(11,9,7,.82)}
-.kartu{background:radial-gradient(ellipse at 50% 0%,#3a2e1e,#15110d 75%);color:#f6ebcf;text-align:center;border:1px solid var(--emas);border-radius:20px;padding:34px 24px;max-width:420px;width:100%}
-.kartu h3{font:italic 600 28px/1.3 var(--serif);margin:12px 0 18px;color:#e6c87f}
-.kartu .btn{margin-top:10px}
-.kartu a.btn{display:block;text-decoration:none;text-align:center}
+.btns2 .btn{margin:0}
+#hasil{display:block;width:min(100%,380px);margin:16px auto 0;border-radius:18px;box-shadow:0 10px 30px #5a332633}
+.thumbs{display:flex;gap:8px;margin-top:12px}
+.th{flex:1}
+.th img{width:100%;border-radius:12px}
+.th button{width:100%;padding:8px 2px;font:600 13px var(--judul);border:0;border-radius:99px;background:var(--peach);color:var(--coklat)}
+.panel{margin-top:14px;text-align:center}
+#kata{font-size:13px;text-align:right}
+#wkt{font:600 32px var(--judul);margin-bottom:10px}
+audio{width:100%;margin:8px 0}
+.modal{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:20px;background:#3b221bcc}
+.kartu{background:var(--bg);text-align:center;border-radius:30px;padding:30px 24px;max-width:400px;width:100%}
+.kartu h3{font:600 24px/1.35 var(--judul);color:var(--koral);margin:0 0 20px}
 </style>
 </head>
 <body>
-
-<!-- ========== LANGKAH 1: nama, dekorasi, jumlah jepretan ========== -->
 <section id="s1">
-  <div class="head">
-    <div class="eyebrow">Digital Photobooth</div>
-    <h1>Momen Bahagia</h1>
-    <div class="sub">Wedding of Jasmine &amp; Haikal</div>
-  </div>
+  <div class="head"><h1>Momen Bahagia</h1>Wedding of Jasmine &amp; Haikal</div>
   <div class="wrap">
-    <h2>1. Nama Anda</h2>
-    <input id="nama" type="text" maxlength="40" placeholder="Tulis nama Anda..." autocomplete="off">
-    <h2>2. Pilih Dekorasi Foto</h2>
+    <h2>Siapa nama kamu?</h2>
+    <input id="nama" maxlength="30" placeholder="Tulis nama kamu" autocomplete="off">
+    <h2>Pilih bingkai</h2>
     <div class="grid" id="dekGrid"></div>
-    <h2>3. Berapa Kali Jepretan?</h2>
+    <h2>Pilih bentuk foto</h2>
     <div class="shots" id="shotGrid"></div>
     <div id="err1" class="err"></div>
   </div>
-  <div class="foot"><button id="mulai" class="btn" type="button">Mulai Ambil Momen</button></div>
+  <div class="foot"><button id="mulai" class="btn">Yuk, Foto!</button></div>
 </section>
 
-<!-- ========== LANGKAH 2: kamera ========== -->
 <section id="s2" hidden>
-  <div id="infoShot" class="sub" style="padding:8px 0">&nbsp;</div>
+  <div id="infoShot"></div>
   <div class="cam">
     <video id="vid" playsinline muted autoplay></video>
     <canvas id="ov" width="720" height="960"></canvas>
     <div id="hit" hidden></div><div id="flash"></div>
   </div>
-  <div id="errCam" class="err" style="color:#e59a8f"></div>
-  <div class="btns2">
-    <button id="btnKembali" class="btn sek" type="button" style="background:transparent;color:#c9a961">Kembali</button>
-    <button id="btnSnap" class="btn" type="button">Ambil Foto</button>
-  </div>
+  <div id="errCam" class="err" style="color:#ffb4a8"></div>
+  <div class="btns2"><button id="btnKembali" class="btn sek">Kembali</button><button id="btnSnap" class="btn">Ambil Foto</button></div>
 </section>
 
-<!-- ========== LANGKAH 3: hasil, retake, ucapan, kirim ========== -->
 <section id="s3" hidden>
-  <div class="head"><div class="eyebrow">Hasil Foto</div><h1 id="halo">Cantik!</h1></div>
+  <div class="head"><h1 id="halo"></h1>Ini hasil fotomu</div>
   <div class="wrap">
     <img id="hasil" alt="Hasil foto">
     <div id="thumbs" class="thumbs"></div>
-    <button id="ulangSemua" class="btn sek" type="button" style="margin-top:14px">Ulang Foto (Retake Semua)</button>
-
-    <h2>Ucapan untuk Pengantin</h2>
-    <div class="pil2">
-      <button id="bTeks" class="btn sek" type="button">Kirim Text Ucapan ke Pengantin</button>
-      <button id="bSuara" class="btn sek" type="button">Kirim Pesan Suara Ucapan ke Pengantin</button>
-    </div>
+    <button id="simpan1" class="btn sek">Simpan / Bagikan ke Story</button>
+    <button id="ulangSemua" class="btn sek">Foto ulang semua</button>
+    <h2>Ucapan untuk pengantin</h2>
+    <button id="bTeks" class="btn sek">Tulis ucapan</button>
+    <button id="bSuara" class="btn sek">Rekam pesan suara</button>
     <div id="pTeks" class="panel" hidden>
-      <textarea id="teks" rows="6" placeholder="Tulis ucapan untuk pengantin (maksimal 500 kata)..."></textarea>
+      <textarea id="teks" rows="5" placeholder="Tulis doa dan ucapanmu (maksimal 500 kata)"></textarea>
       <div id="kata">0 / 500 kata</div>
     </div>
     <div id="pSuara" class="panel" hidden>
       <div id="wkt">0:00 / 1:00</div>
-      <button id="bRec" class="btn merah" type="button">● Mulai Rekam</button>
+      <button id="bRec" class="btn">Mulai rekam</button>
       <audio id="aud" controls hidden></audio>
-      <button id="bUlangSuara" class="btn sek" type="button" hidden>Rekam Ulang</button>
+      <button id="bUlangSuara" class="btn sek" hidden>Rekam ulang</button>
       <div id="errMic" class="err"></div>
     </div>
     <div id="err3" class="err"></div>
   </div>
-  <div class="foot"><button id="kirim" class="btn" type="button">Kirim Momen Anda ke Pengantin</button></div>
+  <div class="foot"><button id="kirim" class="btn">Kirim Momen Bahagiamu ke Pengantin</button></div>
 </section>
 
-<!-- ========== POP UP TERIMA KASIH ========== -->
 <div id="modal" class="modal" hidden>
   <div class="kartu">
-    <div class="eyebrow">Digital Photobooth</div>
-    <h3>Terima Kasih sudah mengirim momen bahagia anda di momen bahagia kami</h3>
-    <a id="simpan" class="btn sek" download="photobooth.jpg">Simpan Foto ke HP</a>
-    <button id="selesai" class="btn" type="button">Selesai</button>
+    <h3>Terima kasih sudah mengirim momen bahagiamu di momen bahagia kami</h3>
+    <button id="simpan2" class="btn">Simpan / Bagikan Foto</button>
+    <button id="selesai" class="btn sek">Selesai</button>
   </div>
 </div>
 
 <script>
-/* =====================  PENGATURAN  ===================== */
-var API_URL = 'https://script.google.com/macros/s/AKfycbx5BhmrnS-9WNEn_cLZ7IUU9vMfJgz5gCogJsryc9tvINARx-nm7w7ij4cfbYaG6c6bdw/exec';   // URL Web App (berakhiran /exec)
-var PASANGAN = 'Jasmine & Haikal';                    // tulisan di bagian bawah foto
-var CW = 720, CH = 960;                               // ukuran tiap foto (sama untuk 1x, 2x, 4x)
-var PAD = 36, GAP = 30, FOOT = 130;
+/* ===== PENGATURAN ===== */
+var API_URL = 'https://script.google.com/macros/s/AKfycbzYzvE2YOcdBMBxezu0fsaFTarHAXrhnSDyubKiKG7qNib7NVX1hVVv4BoLxaUB6WyjpA/exec';
+var PASANGAN = 'Jasmine & Haikal';
+var W = 1080, H = 1920;            // ukuran story WA / Instagram (9:16)
+var CW = 1080, CH = 1440;          // ukuran tiap jepretan (3:4)
 var MAKS_KATA = 500, MAKS_DETIK = 60;
-/* Dekorasi: sementara digambar otomatis. Untuk memakai gambar sendiri, isi "src" dengan PNG transparan
-   berukuran 720x960 (bagian tengahnya kosong), mis. src:'frames/emas.png' */
-var DEKOR = [
-  {id:'emas',  nama:'Emas Klasik', src:''},
-  {id:'bunga', nama:'Bunga',       src:''},
-  {id:'hati',  nama:'Hati',        src:''},
-  {id:'polos', nama:'Polos',       src:''}
-];
-var JEPRET = [{n:1, t:'1x', s:'Foto Besar'}, {n:2, t:'2x', s:'Strip ke Bawah'}, {n:4, t:'4x', s:'Strip Kotak 2x2'}];
-/* ======================================================== */
+// Bingkai sendiri nanti: isi src dengan PNG transparan 1080x1440
+var DEKOR = [{id:'emas',nama:'Madu'},{id:'bunga',nama:'Bunga'},{id:'hati',nama:'Hati'},{id:'polos',nama:'Polos'}];
+var JEPRET = [{n:1,s:'Satu besar'},{n:2,s:'Dua susun'},{n:4,s:'Empat kotak'}];
 
-var $ = function(id){ return document.getElementById(id); };
-var st = {nama:'', dekor:'emas', total:1}, shots = [], retake = null, busy = false, camStream = null;
-var finalURL = '', idKirim = '', mengirim = false, IMG = {};
+var $ = function(i){ return document.getElementById(i); };
+var st = {nama:'', dekor:'emas', total:1}, shots = [], retake = null, busy = false, camStream = null, timer = null, jeda = null;
+var finalURL = '', fileFoto = null, idKirim = '', mengirim = false, IMG = {};
 var rec = null, chunks = [], tmr = null, detik = 0, suaraBlob = null, suaraMime = '';
+function tampil(n){ [1,2,3].forEach(function(i){ $('s'+i).hidden = i !== n; }); scrollTo(0,0); }
 
-function tampil(n){ ['s1','s2','s3'].forEach(function(s, i){ $(s).hidden = (i + 1 !== n); }); window.scrollTo(0, 0); }
-
-/* ---------- dekorasi ---------- */
+/* ----- bingkai (digambar pada koordinat 720x960) ----- */
 function dekor(c, id, w, h){
-  var d = DEKOR.filter(function(x){ return x.id === id; })[0];
-  if (d && d.src && IMG[id]) { c.drawImage(IMG[id], 0, 0, w, h); return; }
-  c.save();
-  if (id === 'emas') {
-    var g = c.createLinearGradient(0, 0, w, h);
-    g.addColorStop(0, '#f6e3a1'); g.addColorStop(.5, '#c9a961'); g.addColorStop(1, '#a8863f');
-    c.strokeStyle = g; c.fillStyle = g;
-    c.lineWidth = 28; c.strokeRect(14, 14, w - 28, h - 28);
-    c.lineWidth = 4; c.strokeRect(40, 40, w - 80, h - 80);
-    [[40,40],[w-40,40],[40,h-40],[w-40,h-40]].forEach(function(p){ c.beginPath(); c.arc(p[0], p[1], 15, 0, 7); c.fill(); });
-  } else if (id === 'bunga' || id === 'hati') {
-    var e = id === 'bunga' ? ['🌸','🌼','🌷'] : ['💗','💕','💖'];
-    c.font = '56px serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
-    var i = 0, x, y;
-    for (x = 40; x < w; x += 76) { c.fillText(e[i++ % 3], x, 38); c.fillText(e[i++ % 3], x, h - 38); }
-    for (y = 114; y < h - 60; y += 76) { c.fillText(e[i++ % 3], 38, y); c.fillText(e[i++ % 3], w - 38, y); }
+  if (IMG[id]) { c.drawImage(IMG[id], 0, 0, w, h); return; }
+  c.save(); c.scale(w/720, h/960);
+  if (id === 'bunga' || id === 'hati') {
+    var e = id === 'bunga' ? ['🌸','🌼','🌷'] : ['💗','🧡','💛'], i = 0, x, y;
+    c.font = '54px serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    for (x = 40; x < 720; x += 80) { c.fillText(e[i++%3], x, 36); c.fillText(e[i++%3], x, 924); }
+    for (y = 116; y < 880; y += 80) { c.fillText(e[i++%3], 36, y); c.fillText(e[i++%3], 684, y); }
   } else {
-    c.strokeStyle = '#fff'; c.lineWidth = 30; c.strokeRect(15, 15, w - 30, h - 30);
+    c.strokeStyle = id === 'emas' ? '#ffc65c' : '#fff'; c.lineWidth = 34; c.strokeRect(17,17,686,926);
+    if (id === 'emas') { c.strokeStyle = '#fff'; c.lineWidth = 5; c.strokeRect(44,44,632,872); }
   }
   c.restore();
 }
 DEKOR.forEach(function(d){
   if (!d.src) return;
-  var im = new Image();
-  im.onload = function(){ IMG[d.id] = im; renderDekor(); };
-  im.src = d.src;
+  var im = new Image(); im.onload = function(){ IMG[d.id] = im; render(); }; im.src = d.src;
 });
-function renderDekor(){
+
+/* ----- susun hasil 9:16, juga dipakai untuk preview ----- */
+function teksPas(c, t, y, ukuran, tebal, warna){
+  c.fillStyle = warna;
+  do { c.font = tebal + ' ' + ukuran + 'px Fredoka, sans-serif'; ukuran -= 2; } while (c.measureText(t).width > 940 && ukuran > 20);
+  c.fillText(t, W/2, y);
+}
+function rakit(n, foto){
+  var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  var c = cv.getContext('2d'); c.fillStyle = '#fff3e6'; c.fillRect(0,0,W,H);
+  var cols = n === 4 ? 2 : 1, rows = n === 1 ? 1 : 2, g = 24;
+  var ph = Math.min((1420-g*(rows-1))/rows, (960-g*(cols-1))/cols*4/3), pw = ph*.75;
+  var x0 = (W-cols*pw-g*(cols-1))/2, y0 = 100 + (1420-rows*ph-g*(rows-1))/2;
+  for (var i = 0; i < n; i++) {
+    var x = x0 + (i%cols)*(pw+g), y = y0 + Math.floor(i/cols)*(ph+g);
+    if (foto[i]) c.drawImage(foto[i], x, y, pw, ph); else { c.fillStyle = '#ead8c8'; c.fillRect(x,y,pw,ph); }
+    c.save(); c.translate(x,y); dekor(c, st.dekor, pw, ph); c.restore();
+  }
+  c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+  teksPas(c, st.nama || 'Nama Kamu', 1630, 92, 700, '#d9533b');
+  teksPas(c, 'THANKS FOR SHARING YOUR MOMENT AT OUR WEDDING', 1700, 36, 600, '#5a3326');
+  teksPas(c, 'Wedding Of ' + PASANGAN, 1765, 44, 500, '#a9602f');
+  return cv;
+}
+function render(){
   var g = $('dekGrid'); g.innerHTML = '';
   DEKOR.forEach(function(d){
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'opt' + (d.id === st.dekor ? ' on' : '');
     var cv = document.createElement('canvas'); cv.width = 180; cv.height = 240;
-    var x = cv.getContext('2d'); x.fillStyle = '#e9e0cb'; x.fillRect(0, 0, 180, 240);
-    x.save(); x.scale(.25, .25); dekor(x, d.id, CW, CH); x.restore();
-    b.appendChild(cv); b.appendChild(document.createTextNode(d.nama));
-    b.onclick = function(){ st.dekor = d.id; renderDekor(); };
-    g.appendChild(b);
+    var x = cv.getContext('2d'); x.fillStyle = '#ead8c8'; x.fillRect(0,0,180,240); dekor(x, d.id, 180, 240);
+    g.appendChild(tombol(cv, d.nama, d.id === st.dekor, function(){ st.dekor = d.id; render(); }));
   });
-}
-function renderJepret(){
-  var g = $('shotGrid'); g.innerHTML = '';
+  g = $('shotGrid'); g.innerHTML = '';
   JEPRET.forEach(function(j){
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'opt' + (j.n === st.total ? ' on' : '');
-    b.innerHTML = '<b>' + j.t + '</b>' + j.s;
-    b.onclick = function(){ st.total = j.n; renderJepret(); };
-    g.appendChild(b);
+    g.appendChild(tombol(rakit(j.n, []), j.s, j.n === st.total, function(){ st.total = j.n; render(); }));
   });
 }
-
-/* ---------- langkah 1 -> kamera ---------- */
-$('mulai').onclick = function(){
-  var n = $('nama').value.trim();
-  if (!n) { $('err1').textContent = 'Silakan isi nama Anda terlebih dahulu.'; $('nama').focus(); return; }
-  $('err1').textContent = '';
-  st.nama = n; shots = []; retake = null;
-  idKirim = 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-  resetUcapan();
-  bukaKamera();
-};
-function stopKamera(){
-  if (camStream) { camStream.getTracks().forEach(function(t){ t.stop(); }); camStream = null; }
+function tombol(cv, label, aktif, klik){
+  var b = document.createElement('button'); b.type = 'button'; b.className = 'opt' + (aktif ? ' on' : '');
+  b.appendChild(cv); b.appendChild(document.createTextNode(label)); b.onclick = klik; return b;
 }
-async function bukaKamera(){
-  tampil(2); busy = false;
-  $('errCam').textContent = ''; $('btnSnap').disabled = true;
-  infoShot();
-  try {
-    camStream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'user', width:{ideal:1440}, height:{ideal:1080}}, audio:false});
-    $('vid').srcObject = camStream; await $('vid').play();
-  } catch (e) {
-    $('errCam').textContent = 'Kamera tidak bisa dibuka. Izinkan akses kamera pada browser, lalu tekan Kembali dan coba lagi.';
-    return;
-  }
-  var x = $('ov').getContext('2d'); x.clearRect(0, 0, CW, CH); dekor(x, st.dekor, CW, CH);
-  $('btnSnap').disabled = false;
-  $('btnSnap').textContent = retake !== null ? 'Ambil Ulang Foto ' + (retake + 1) : (st.total > 1 ? 'Mulai (' + st.total + ' Foto)' : 'Ambil Foto');
+$('nama').oninput = function(){ st.nama = this.value.trim(); render(); };
+
+/* ----- kamera ----- */
+$('mulai').onclick = function(){
+  st.nama = $('nama').value.trim();
+  if (!st.nama) { $('err1').textContent = 'Isi nama kamu dulu ya.'; $('nama').focus(); return; }
+  $('err1').textContent = ''; shots = []; retake = null; idKirim = buatId(); resetUcapan(); bukaKamera();
+};
+function buatId(){ return 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+function stopKamera(){
+  clearInterval(timer); clearTimeout(jeda); $('hit').hidden = true; busy = false;
+  if (camStream) camStream.getTracks().forEach(function(t){ t.stop(); });
+  camStream = null;
 }
 function infoShot(){
-  var idx = retake !== null ? retake : shots.length;
-  $('infoShot').textContent = st.total > 1 ? 'Foto ' + Math.min(idx + 1, st.total) + ' dari ' + st.total : 'Siap-siap, senyum!';
+  var i = retake !== null ? retake : shots.length;
+  $('infoShot').textContent = st.total > 1 ? 'Foto ' + Math.min(i+1, st.total) + ' dari ' + st.total : 'Siap-siap, senyum!';
 }
-$('btnKembali').onclick = function(){ stopKamera(); busy = false; if (shots.length === st.total) tampilReview(); else tampil(1); };
-function hitungMundur(n, cb){
-  var h = $('hit'); h.textContent = n; h.hidden = false;
-  var t = setInterval(function(){ n--; if (n <= 0) { clearInterval(t); h.hidden = true; cb(); } else h.textContent = n; }, 1000);
+async function bukaKamera(){
+  stopKamera(); tampil(2); $('errCam').textContent = ''; $('btnSnap').disabled = true; infoShot();
+  try {
+    camStream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'user', width:{ideal:1920}, height:{ideal:1440}}, audio:false});
+    $('vid').srcObject = camStream; await $('vid').play();
+  } catch (e) { $('errCam').textContent = 'Kamera tidak bisa dibuka. Izinkan akses kamera, lalu tekan Kembali dan coba lagi.'; return; }
+  var x = $('ov').getContext('2d'); x.clearRect(0,0,720,960); dekor(x, st.dekor, 720, 960);
+  $('btnSnap').disabled = false;
 }
+$('btnKembali').onclick = function(){
+  stopKamera(); retake = null;
+  if (shots.length === st.total) tampilReview(); else tampil(1);
+};
 function ambil(){
   var v = $('vid'), c = document.createElement('canvas'); c.width = CW; c.height = CH;
-  var x = c.getContext('2d'), vw = v.videoWidth, vh = v.videoHeight, r = CW / CH, sw = vw, sh = vw / r;
-  if (sh > vh) { sh = vh; sw = vh * r; }
-  x.translate(CW, 0); x.scale(-1, 1);                       // sama seperti tampilan cermin di layar
-  x.drawImage(v, (vw - sw) / 2, (vh - sh) / 2, sw, sh, 0, 0, CW, CH);
+  var x = c.getContext('2d'), sw = v.videoWidth, sh = sw*CH/CW;
+  if (sh > v.videoHeight) { sh = v.videoHeight; sw = sh*CW/CH; }
+  x.imageSmoothingQuality = 'high'; x.translate(CW,0); x.scale(-1,1);
+  x.drawImage(v, (v.videoWidth-sw)/2, (v.videoHeight-sh)/2, sw, sh, 0, 0, CW, CH);
   return c;
 }
 function jalankan(){
-  if (busy) return; busy = true; $('btnSnap').disabled = true;
-  var idx = retake !== null ? retake : shots.length;
-  infoShot();
-  hitungMundur(3, function(){
-    shots[idx] = ambil();
+  if (busy || !camStream) return; busy = true; $('btnSnap').disabled = true; infoShot();
+  var n = 3; $('hit').textContent = n; $('hit').hidden = false;
+  timer = setInterval(function(){
+    if (--n > 0) { $('hit').textContent = n; return; }
+    clearInterval(timer); $('hit').hidden = true;
+    shots[retake !== null ? retake : shots.length] = ambil();
     var f = $('flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
-    if (retake !== null) { retake = null; busy = false; stopKamera(); setTimeout(tampilReview, 500); }
-    else if (shots.length < st.total) { busy = false; infoShot(); setTimeout(jalankan, 1300); }
-    else { busy = false; stopKamera(); setTimeout(tampilReview, 600); }
-  });
+    if (retake === null && shots.length < st.total) { infoShot(); jeda = setTimeout(function(){ busy = false; jalankan(); }, 1300); }
+    else { retake = null; jeda = setTimeout(function(){ stopKamera(); tampilReview(); }, 600); }
+  }, 1000);
 }
 $('btnSnap').onclick = jalankan;
 
-/* ---------- menyusun hasil (1x / 2x / 4x) ---------- */
-function rakit(){
-  var n = st.total, cols = n === 4 ? 2 : 1, rows = n === 4 ? 2 : n;
-  var W = PAD * 2 + cols * CW + (cols - 1) * GAP, H = PAD * 2 + rows * CH + (rows - 1) * GAP + FOOT;
-  var c = document.createElement('canvas'); c.width = W; c.height = H;
-  var x = c.getContext('2d'); x.fillStyle = '#faf6ee'; x.fillRect(0, 0, W, H);
-  for (var i = 0; i < n; i++) {
-    var px = PAD + (n === 4 ? i % 2 : 0) * (CW + GAP), py = PAD + (n === 4 ? (i / 2 | 0) : i) * (CH + GAP);
-    x.drawImage(shots[i], px, py);
-    x.save(); x.translate(px, py); dekor(x, st.dekor, CW, CH); x.restore();
-  }
-  x.strokeStyle = '#c9a961'; x.lineWidth = 6; x.strokeRect(10, 10, W - 20, H - 20);
-  x.textAlign = 'center'; x.fillStyle = '#a8863f';
-  x.font = 'italic 600 48px "Cormorant Garamond",Georgia,serif'; x.fillText(PASANGAN, W / 2, H - FOOT + 62);
-  x.font = '500 26px "Jost",Arial,sans-serif'; x.fillStyle = '#6b5d3e';
-  x.fillText(st.nama.slice(0, 28) + '  •  ' + new Date().toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'}), W / 2, H - FOOT + 106);
-  return c;
-}
-function tampilReview(){
-  tampil(3);
-  $('halo').textContent = 'Cantik, ' + st.nama.split(' ')[0] + '!';
-  finalURL = rakit().toDataURL('image/jpeg', .85);
+/* ----- hasil & simpan ----- */
+async function tampilReview(){
+  tampil(3); $('halo').textContent = st.nama;
+  finalURL = rakit(st.total, shots).toDataURL('image/jpeg', .93);
   $('hasil').src = finalURL;
+  var blob = await (await fetch(finalURL)).blob();
+  fileFoto = new File([blob], 'photobooth-' + (st.nama.replace(/\W+/g,'-') || 'tamu') + '.jpg', {type:'image/jpeg'});
   var t = $('thumbs'); t.innerHTML = '';
   if (st.total > 1) shots.forEach(function(s, i){
     var d = document.createElement('div'); d.className = 'th';
-    var im = new Image(); im.src = s.toDataURL('image/jpeg', .5);
-    var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Ulang foto ' + (i + 1);
-    b.onclick = function(){ retake = i; bukaKamera(); };
+    var im = new Image(); im.src = s.toDataURL('image/jpeg', .4);
+    var b = document.createElement('button'); b.textContent = 'Ulang ' + (i+1);
+    b.onclick = function(){ retake = i; idKirim = buatId(); bukaKamera(); };
     d.appendChild(im); d.appendChild(b); t.appendChild(d);
   });
 }
-$('ulangSemua').onclick = function(){ shots = []; retake = null; bukaKamera(); };
-
-/* ---------- ucapan: teks ---------- */
-function resetUcapan(){
-  $('teks').value = ''; $('kata').textContent = '0 / ' + MAKS_KATA + ' kata'; $('kata').className = '';
-  $('pTeks').hidden = true; $('pSuara').hidden = true; $('err3').textContent = '';
-  hapusSuara();
+function simpanFoto(){
+  if (!fileFoto) return;
+  if (navigator.canShare && navigator.canShare({files:[fileFoto]})) { navigator.share({files:[fileFoto]}).catch(function(){}); return; }
+  var a = document.createElement('a'); a.href = URL.createObjectURL(fileFoto); a.download = fileFoto.name;
+  document.body.appendChild(a); a.click(); a.remove();
 }
-$('bTeks').onclick = function(){ $('pTeks').hidden = !$('pTeks').hidden; if (!$('pTeks').hidden) $('teks').focus(); };
+$('simpan1').onclick = $('simpan2').onclick = simpanFoto;
+$('ulangSemua').onclick = function(){ shots = []; retake = null; idKirim = buatId(); bukaKamera(); };
+
+/* ----- ucapan ----- */
+function resetUcapan(){
+  $('teks').value = ''; $('kata').textContent = '0 / 500 kata';
+  $('pTeks').hidden = $('pSuara').hidden = true; $('err3').textContent = ''; hapusSuara();
+}
+$('bTeks').onclick = function(){ $('pTeks').hidden = !$('pTeks').hidden; };
 $('bSuara').onclick = function(){ $('pSuara').hidden = !$('pSuara').hidden; };
 $('teks').oninput = function(){
-  var v = this.value, m = v.match(new RegExp('^(\\s*\\S+){' + MAKS_KATA + '}'));
-  var n = v.trim() ? v.trim().split(/\s+/).length : 0;
-  if (n > MAKS_KATA && m) { this.value = m[0]; n = MAKS_KATA; }
-  $('kata').textContent = n + ' / ' + MAKS_KATA + ' kata';
-  $('kata').className = n >= MAKS_KATA ? 'lebih' : '';
+  var w = this.value.trim() ? this.value.trim().split(/\s+/) : [];
+  if (w.length > MAKS_KATA) { w = w.slice(0, MAKS_KATA); this.value = w.join(' '); }
+  $('kata').textContent = w.length + ' / ' + MAKS_KATA + ' kata';
 };
-
-/* ---------- ucapan: suara (maks 1 menit) ---------- */
-function fmt(s){ return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+function fmt(s){ return Math.floor(s/60) + ':' + ('0' + s%60).slice(-2); }
 function hapusSuara(){
-  if (rec && rec.state === 'recording') { rec.onstop = null; try { rec.stop(); } catch (e) {} }
-  clearInterval(tmr); suaraBlob = null; detik = 0;
-  $('aud').hidden = true; $('aud').removeAttribute('src'); $('bUlangSuara').hidden = true;
-  $('bRec').hidden = false; $('bRec').textContent = '● Mulai Rekam'; $('wkt').textContent = '0:00 / ' + fmt(MAKS_DETIK); $('errMic').textContent = '';
+  if (rec && rec.state === 'recording') { rec.onstop = null; rec.stream.getTracks().forEach(function(t){ t.stop(); }); rec.stop(); }
+  clearInterval(tmr); suaraBlob = null;
+  $('aud').hidden = $('bUlangSuara').hidden = true; $('bRec').hidden = false;
+  $('bRec').textContent = 'Mulai rekam'; $('wkt').textContent = '0:00 / 1:00'; $('errMic').textContent = '';
 }
 async function mulaiRekam(){
   var s;
   try { s = await navigator.mediaDevices.getUserMedia({audio:true}); }
   catch (e) { $('errMic').textContent = 'Mikrofon tidak bisa dibuka. Izinkan akses mikrofon pada browser.'; return; }
-  var mt = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'].filter(function(t){ return window.MediaRecorder && MediaRecorder.isTypeSupported(t); })[0] || '';
-  rec = new MediaRecorder(s, mt ? {mimeType: mt} : {}); chunks = [];
-  rec.ondataavailable = function(e){ if (e.data && e.data.size) chunks.push(e.data); };
+  rec = new MediaRecorder(s); chunks = [];
+  rec.ondataavailable = function(e){ if (e.data.size) chunks.push(e.data); };
   rec.onstop = function(){
     s.getTracks().forEach(function(t){ t.stop(); }); clearInterval(tmr);
-    suaraMime = rec.mimeType || mt || 'audio/webm';
-    suaraBlob = new Blob(chunks, {type: suaraMime});
-    $('aud').src = URL.createObjectURL(suaraBlob); $('aud').hidden = false;
-    $('bRec').hidden = true; $('bUlangSuara').hidden = false;
+    suaraMime = rec.mimeType || (chunks[0] && chunks[0].type) || 'audio/webm';
+    suaraBlob = new Blob(chunks, {type:suaraMime});
+    $('aud').src = URL.createObjectURL(suaraBlob);
+    $('aud').hidden = $('bUlangSuara').hidden = false; $('bRec').hidden = true;
   };
-  rec.start(); detik = 0; $('bRec').textContent = '■ Berhenti';
-  tmr = setInterval(function(){
-    detik++; $('wkt').textContent = fmt(detik) + ' / ' + fmt(MAKS_DETIK);
-    if (detik >= MAKS_DETIK) rec.stop();
-  }, 1000);
+  rec.start(); detik = 0; $('bRec').textContent = 'Berhenti';
+  tmr = setInterval(function(){ $('wkt').textContent = fmt(++detik) + ' / 1:00'; if (detik >= MAKS_DETIK) rec.stop(); }, 1000);
 }
 $('bRec').onclick = function(){ if (rec && rec.state === 'recording') rec.stop(); else mulaiRekam(); };
 $('bUlangSuara').onclick = hapusSuara;
 
-/* ---------- kirim ---------- */
+/* ----- kirim ----- */
 function b64(blob){
   return new Promise(function(ok, gagal){
-    var r = new FileReader(); r.onload = function(){ ok(String(r.result).split(',')[1]); }; r.onerror = gagal; r.readAsDataURL(blob);
+    var r = new FileReader(); r.onload = function(){ ok(r.result.split(',')[1]); }; r.onerror = gagal; r.readAsDataURL(blob);
   });
 }
 $('kirim').onclick = async function(){
-  if (mengirim) return;
-  if (rec && rec.state === 'recording') { $('err3').textContent = 'Hentikan rekaman suara terlebih dahulu.'; return; }
-  if (!finalURL) return;
-  mengirim = true; var btn = this; btn.disabled = true; btn.textContent = 'Mengirim...'; $('err3').textContent = '';
+  if (mengirim || !finalURL) return;
+  if (rec && rec.state === 'recording') { $('err3').textContent = 'Hentikan rekaman suara dulu ya.'; return; }
+  var btn = this; mengirim = btn.disabled = true; btn.textContent = 'Mengirim...'; $('err3').textContent = '';
+  var ctrl = new AbortController(), to = setTimeout(function(){ ctrl.abort(); }, 120000);
   try {
     var d = {id:idKirim, nama:st.nama, layout:st.total, teks:$('teks').value.trim(), foto:finalURL, suara:'', suaraMime:''};
     if (suaraBlob) { d.suara = await b64(suaraBlob); d.suaraMime = suaraMime; }
-    var ctrl = new AbortController(), to = setTimeout(function(){ ctrl.abort(); }, 120000);
-    var r = await fetch(API_URL, {method:'POST', body:JSON.stringify(d), signal:ctrl.signal});
-    clearTimeout(to);
-    var j = await r.json();
-    if (!j.ok) throw new Error(j.error || 'Gagal menyimpan');
-    $('simpan').href = finalURL; $('simpan').download = 'photobooth-' + st.nama.replace(/\W+/g, '-') + '.jpg';
+    var j = await (await fetch(API_URL, {method:'POST', body:JSON.stringify(d), signal:ctrl.signal})).json();
+    if (!j.ok) throw new Error(j.error || 'Server menolak');
     $('modal').hidden = false;
-  } catch (e) {
-    $('err3').textContent = 'Pengiriman gagal. Periksa koneksi internet lalu tekan Kirim lagi.';
-  }
-  mengirim = false; btn.disabled = false; btn.textContent = 'Kirim Momen Anda ke Pengantin';
+  } catch (e) { $('err3').textContent = 'Pengiriman gagal: ' + e.message; }
+  clearTimeout(to); mengirim = btn.disabled = false; btn.textContent = 'Kirim ke Pengantin';
 };
 $('selesai').onclick = function(){
-  $('modal').hidden = true; shots = []; finalURL = ''; retake = null;
-  $('nama').value = ''; resetUcapan(); tampil(1);
+  $('modal').hidden = true; shots = []; finalURL = ''; fileFoto = null;
+  $('nama').value = st.nama = ''; resetUcapan(); render(); tampil(1);
 };
-
-renderDekor(); renderJepret();
+render();
+if (document.fonts) Promise.all(['500','600','700'].map(function(w){ return document.fonts.load(w + ' 40px Fredoka'); })).then(render, function(){});
 </script>
 </body>
 </html>
